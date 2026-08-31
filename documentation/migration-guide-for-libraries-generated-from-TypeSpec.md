@@ -126,8 +126,7 @@ const result = await client.beginStartAndWait({ resumeFrom: serializedState });
 // After (TypeSpec-generated)
 const result = await restorePoller(client, serializedState, client.start);
 ```
-For more detail, see the core‑lro migration guide:  
-https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/core-lro/docs/MIGRATION.md
+For more detail, see the [core-lro migration guide](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/core-lro/docs/MIGRATION.md).
 
 ---
 

@@ -46,11 +46,9 @@ SDK module would be generated under the SDK project folder at `sdk/<service>/<mo
 ### Generate Code with code-gen-pipeline tool (recommend)
 **Notice** These steps are to generate code using the local spec repo. If you want to generate code with the github url, please refer [Generate Code with tsp-client tool](#generate-code-with-tsp-client-tool)
 
-Install dependencies to use code-gen-pipeline,  
-```ps
-npm --prefix eng/common/tsp-client ci
-npm install -g pnpm
-npm --prefix eng/tools/js-sdk-release-tools ci
+Install repo dependencies before using `code-gen-pipeline`:
+```sh
+pnpm install
 ```
 
 Create a local json file named generatedInput.json with content similar to that shown below
@@ -68,7 +66,7 @@ Create a local json file named generatedInput.json with content similar to that 
 
 Run the command
 ```
-npm --prefix eng/tools/js-sdk-release-tools exec --no -- code-gen-pipeline --inputJsonPath=<path-to-generatedInput.json> --outputJsonPath=<path-to-generatedOutput.json> --typespecEmitter=@azure-tools/typespec-ts --local
+pnpm exec --package @azure-tools/js-sdk-release-tools code-gen-pipeline --inputJsonPath=<path-to-generatedInput.json> --outputJsonPath=<path-to-generatedOutput.json> --typespecEmitter=@azure-tools/typespec-ts --local
 ```
 
 > path-to-generatedOutput.json is the detailed information of generated package, you can ignore it without pipeline. [generateOutput.json](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/sdkautomation/GenerateOutputSchema.json) is to show us the location of generated artifact and any other messages.
@@ -88,22 +86,18 @@ After all the steps finished, you can prepare the release for this generation. S
 ### Generate Code with tsp-client tool
 > To reduce workload and unnecessary mistakes, it is recommended to use the simple method from the previous section. Only if you are clear about what you are doing and the method from the previous section does not meet your needs, should you consider using the method below.
 
-Install `tsp-client` CLI tool
+Use the `tsp-client` CLI tool after installing repo dependencies
+
+From the root of the SDK repo, run:
+
+```sh
+pnpm exec --package @azure-tools/typespec-client-generator-cli tsp-client init -c <url-to-tspconfig>
+```
+
+For updating a TypeSpec-generated SDK, run the following in the SDK module folder (`sdk/<service>/<module>`) where `tsp-location.yaml` exists
 
 ```ps
-npm --prefix eng/common/tsp-client ci
-```
-
-For initial set up, from the root of the SDK repo, call
-
-```
-npm --prefix eng/common/tsp-client exec --no -- tsp-client init -c <url-to-tspconfig>
-```
-
-For updating TypeSpec generated SDK, call below in the SDK module folder (`sdk/<service>/<module>`) where `tsp-location.yaml` exists
-
-```ps
-npm --prefix ../../../eng/common/tsp-client exec --no -- tsp-client update
+pnpm exec --package @azure-tools/typespec-client-generator-cli tsp-client update
 ```
 
 **Notice**

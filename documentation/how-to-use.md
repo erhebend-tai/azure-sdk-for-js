@@ -4,7 +4,7 @@ In this document, we will give a brief introduction on how to use the JavaScript
 
 1. Prepare your environment.  
     NodeJS: can be installed from https://nodejs.org/en/download/  
-    typescript: install it with `npm install -g typescript`.
+    typescript: install it with `npm install -g typescript` or run it with `npx tsc`.
 
 1. Create a empty folder and `cd` this folder.
 
@@ -16,7 +16,7 @@ In this document, we will give a brief introduction on how to use the JavaScript
 1. Initialize a new node project. 
 
     ```
-    npm init
+    npm init -y
     ```
 
     This step will create a `package.json` file in current folder.
@@ -49,6 +49,9 @@ In this document, we will give a brief introduction on how to use the JavaScript
         async function test() {
             const client = new TargetManagementClient(credentials, subscriptionId);
             const result = await client.operations.list();
+        for await (const item of result) {
+            console.log(item);
+        }
             // you can test that you need test operation
             console.log("The result is:\n");
             console.log(result);
